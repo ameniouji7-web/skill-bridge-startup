@@ -1,0 +1,476 @@
+
+:host {
+  display: block;
+}
+
+.hero-editorial {
+  position: relative;
+  overflow: hidden;
+  padding: 115px 5% 25px;
+  background: #fff;
+  color: #172b3a;
+}
+
+.hero-topline {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e9edef;
+  color: #89949c;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.hero-topline span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #172b3a;
+}
+
+.hero-topline i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffbe32;
+}
+
+.hero-heading {
+  position: relative;
+  z-index: 2;
+  max-width: 950px;
+  margin: 75px auto 0;
+  text-align: center;
+  animation: heroTextEnter 1s cubic-bezier(.2,.8,.2,1) both;
+  font-weight: 500;
+
+}
+
+.hero-overline {
+  color: #89949c;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-heading h1 {
+  margin: 20px 0 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(48px, 7.5vw, 96px);
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: -7px;
+}
+
+.hero-heading h1 span {
+  display: block;
+}
+
+.hero-heading h1 em {
+  color: #83bce9;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: -7px;
+}
+
+.hero-heading > p:not(.hero-overline) {
+  max-width: 390px;
+  margin: 22px auto 15px;
+  color: #7c8992;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #172b3a;
+  font-size: 10px;
+  font-weight: 700;
+  transition: gap .3s ease;
+}
+
+.hero-link:hover {
+  gap: 28px;
+}
+
+.hero-link span {
+  color: #e5a500;
+  font-size: 16px;
+}
+
+@keyframes heroTextEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* THE FAN COMPOSITION */
+
+.hero-artwork-fan {
+  position: relative;
+  width: min(100%, 1000px);
+  height: 350px;
+  margin: 15px auto 10px;
+  perspective: 1000px;
+}
+
+.fan-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 145px;
+  height: 175px;
+  overflow: hidden;
+  border: 5px solid #fff;
+  background: #edf0f2;
+  box-shadow: 0 12px 35px rgba(23,43,58,.16);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.15);
+  animation: fanSpread 1.25s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.fan-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fan-1 {
+  --x: -390px;
+  --y: 35px;
+  --r: -18deg;
+  animation-delay: .15s;
+}
+
+.fan-2 {
+  --x: -290px;
+  --y: -25px;
+  --r: -13deg;
+  animation-delay: .25s;
+}
+
+.fan-3 {
+  --x: -190px;
+  --y: 20px;
+  --r: -8deg;
+  animation-delay: .35s;
+}
+
+.fan-4 {
+  --x: -90px;
+  --y: -25px;
+  --r: -4deg;
+  animation-delay: .45s;
+}
+
+.fan-5 {
+  --x: 35px;
+  --y: -20px;
+  --r: 5deg;
+  animation-delay: .55s;
+}
+
+.fan-6 {
+  --x: 155px;
+  --y: 20px;
+  --r: 10deg;
+  animation-delay: .65s;
+}
+
+.fan-7 {
+  --x: 270px;
+  --y: -15px;
+  --r: 15deg;
+  animation-delay: .75s;
+}
+
+.fan-8 {
+  --x: 375px;
+  --y: 35px;
+  --r: 19deg;
+  animation-delay: .85s;
+}
+
+@keyframes fanSpread {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.12) rotate(0);
+  }
+  65% {
+    opacity: 1;
+    transform:
+      translate(calc(-50% + var(--x) * 1.08),
+                calc(-50% + var(--y) - 12px))
+      scale(1.04)
+      rotate(var(--r));
+  }
+  100% {
+    opacity: 1;
+    transform:
+      translate(calc(-50% + var(--x)),
+                calc(-50% + var(--y)))
+      scale(1)
+      rotate(var(--r));
+  }
+}
+
+.fan-spark {
+  position: absolute;
+  top: 25px;
+  right: 12%;
+  color: #ffbe32;
+  font-size: 40px;
+  animation: sparkAppear .8s ease 1.1s both,
+             sparkRotate 12s linear 2s infinite;
+}
+
+@keyframes sparkAppear {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes sparkRotate {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.hero-bottomline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #e9edef;
+  color: #89949c;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.hero-bottomline span:nth-child(even) {
+  color: #ffbe32;
+  font-size: 15px;
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+  .fan-image {
+    width: 115px;
+    height: 145px;
+  }
+
+  .fan-1 { --x: -310px; }
+  .fan-2 { --x: -230px; }
+  .fan-3 { --x: -150px; }
+  .fan-4 { --x: -70px; }
+  .fan-5 { --x: 70px; }
+  .fan-6 { --x: 150px; }
+  .fan-7 { --x: 230px; }
+  .fan-8 { --x: 310px; }
+
+  .hero-artwork-fan {
+    height: 300px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .hero-editorial {
+    padding: 100px 6% 25px;
+  }
+
+  .hero-topline {
+    font-size: 7px;
+  }
+
+  .hero-topline span:last-child {
+    display: none;
+  }
+
+  .hero-heading {
+    margin-top: 60px;
+  }
+
+  .hero-heading h1 {
+    font-size: clamp(42px, 10vw, 60px);
+    letter-spacing: -3px;
+  }
+
+  .hero-artwork-fan {
+    height: 250px;
+    margin-top: 15px;
+  }
+
+  .fan-image {
+    width: 75px;
+    height: 100px;
+    border-width: 3px;
+  }
+
+  .fan-1 { --x: -135px; --y: 20px; }
+  .fan-2 { --x: -100px; --y: -25px; }
+  .fan-3 { --x: -65px; --y: 25px; }
+  .fan-4 { --x: -28px; --y: -25px; }
+  .fan-5 { --x: 28px; --y: -25px; }
+  .fan-6 { --x: 65px; --y: 25px; }
+  .fan-7 { --x: 100px; --y: -25px; }
+  .fan-8 { --x: 135px; --y: 20px; }
+
+  .fan-spark {
+    top: 0;
+    right: 3%;
+    font-size: 28px;
+  }
+
+  .hero-bottomline {
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-heading,
+  .fan-image,
+  .fan-spark {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  .fan-image {
+    transform:
+      translate(calc(-50% + var(--x)),
+                calc(-50% + var(--y)))
+      rotate(var(--r));
+  }
+}
+
+/* HERO: CONTINUOUS ARTWORK JOURNEY */
+
+.hero-artwork-motion {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  margin: 45px auto 25px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.hero-photo-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: heroPhotoJourney 28s linear infinite;
+  will-change: transform;
+}
+
+.hero-photo-set {
+  display: flex;
+  height: 100%;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 25px;
+  padding: 25px 13px;
+}
+
+.hero-moving-photo {
+  position: relative;
+  width: 205px;
+  height: 250px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #edf0f2;
+  transition: width .6s ease, height .6s ease;
+}
+
+.hero-moving-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s ease;
+}
+
+.hero-moving-photo:hover {
+  width: 245px;
+  height: 285px;
+  z-index: 2;
+}
+
+.hero-moving-photo:hover img {
+  transform: scale(1.08);
+}
+
+.hp-one { transform: rotate(-7deg); }
+.hp-two { height: 190px; transform: rotate(5deg); }
+.hp-three { height: 280px; transform: rotate(-3deg); }
+.hp-four { height: 215px; transform: rotate(7deg); }
+.hp-five { height: 265px; transform: rotate(-5deg); }
+.hp-six { height: 195px; transform: rotate(4deg); }
+
+@keyframes heroPhotoJourney {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.hero-artwork-motion:hover .hero-photo-track {
+  animation-play-state: paused;
+}
+
+.hero-motion-caption {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+  color: #89949c;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.hero-motion-caption span:nth-child(2) {
+  color: #ffbe32;
+  font-size: 16px;
+}
+
+@media(max-width: 600px) {
+  .hero-artwork-motion { height: 240px; }
+  .hero-photo-set { gap: 13px; }
+  .hero-moving-photo { width: 130px; height: 165px; }
+  .hp-two, .hp-four, .hp-six { height: 130px; }
+  .hp-three, .hp-five { height: 185px; }
+  .hero-motion-caption { font-size: 6px; gap: 10px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .hero-photo-track { animation: none; }
+}

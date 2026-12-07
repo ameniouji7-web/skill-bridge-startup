@@ -1,0 +1,39 @@
+
+<header
+  class="site-header"
+  [class.header-visible]="isVisible"
+  [class.header-hidden]="!isVisible"
+  [class.header-glass]="isScrolled && isVisible">
+  <nav class="site-nav">
+
+    <a href="#home" class="brand">
+      <span class="brand-symbol">✳</span>
+      <span>skillbridge<span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="nav-links" [class.open]="menuOpen">
+  <a href="#home" [class.active]="activeSection === 'home'" (click)="setActive('home'); closeMenu()">Home</a>
+
+  <a href="#about" [class.active]="activeSection === 'about'" (click)="setActive('about'); closeMenu()">About</a>
+
+  <a href="#solution" [class.active]="activeSection === 'solution'" (click)="setActive('solution'); closeMenu()">Platform</a>
+
+  <a href="#team" [class.active]="activeSection === 'team'" (click)="setActive('team'); closeMenu()">Our team</a>
+
+  <a href="#contact" [class.active]="activeSection === 'contact'" (click)="setActive('contact'); closeMenu()">Contact</a>
+</div>
+
+   <a href="#solution" class="nav-cta" (click)="setActive('solution')">
+  Discover <span>↗</span>
+</a>
+
+    <button
+      class="menu-toggle"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation">
+      {{ menuOpen ? '✕' : '☰' }}
+    </button>
+
+  </nav>
+</header>

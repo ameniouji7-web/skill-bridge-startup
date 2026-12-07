@@ -1,0 +1,264 @@
+
+:host {
+  display: block;
+}
+
+.journey-section {
+  position: relative;
+  padding: 120px 5% 70px;
+  overflow: hidden;
+  background: #fff2d1;
+  color: #172b3a;
+}
+
+.journey-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* TOP */
+.journey-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 75px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.label-line {
+  width: 28px;
+  height: 1px;
+  background: #ffbe32;
+}
+
+.journey-index {
+  color: #89939a;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* HEADING */
+.journey-heading {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  align-items: end;
+  gap: 60px;
+  margin-bottom: 100px;
+}
+
+.journey-heading h2 {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 94px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -10px;
+}
+
+.journey-heading h2 span {
+  display: block;
+}
+
+.journey-heading h2 em {
+  color: #83bce9;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: -5px;
+}
+
+.journey-heading > p {
+  max-width: 380px;
+  margin: 0 0 8px auto;
+  color: #69757c;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* TIMELINE */
+.journey-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 45px;
+  position: relative;
+}
+
+.journey-step {
+  min-width: 0;
+}
+
+.step-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.step-number {
+  color: #172b3a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.step-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(23, 43, 58, 0.22);
+  transform-origin: left;
+  transition: background 0.4s ease;
+}
+
+.step-symbol {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(23, 43, 58, 0.25);
+  border-radius: 50%;
+  color: #172b3a;
+  font-size: 17px;
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.journey-step:hover .step-symbol {
+  transform: rotate(45deg);
+  background: #ffbe32;
+  border-color: #ffbe32;
+}
+
+.journey-step:hover .step-line {
+  background: #ffbe32;
+}
+
+.step-content {
+  max-width: 340px;
+}
+
+.step-label {
+  color: #8a9296;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.step-content h3 {
+  margin: 18px 0 14px;
+  font-size: clamp(23px, 2.4vw, 31px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.step-content p {
+  margin: 0;
+  color: #69757c;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* FOOTER */
+.journey-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 100px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(23, 43, 58, 0.2);
+  color: #7c858b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.footer-star {
+  color: #e5a600;
+  font-size: 22px;
+  animation: journeySpin 10s linear infinite;
+}
+
+@keyframes journeySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+  .journey-section {
+    padding-top: 90px;
+  }
+
+  .journey-heading {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 70px;
+  }
+
+  .journey-heading > p {
+    margin-left: 0;
+  }
+
+  .journey-timeline {
+    gap: 25px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .journey-section {
+    padding: 75px 6% 50px;
+  }
+
+  .journey-top {
+    margin-bottom: 50px;
+  }
+
+  .journey-heading h2 {
+    font-size: clamp(42px, 11vw, 62px);
+    letter-spacing: -2.5px;
+  }
+
+  .journey-timeline {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .step-top {
+    margin-bottom: 20px;
+  }
+
+  .step-content {
+    max-width: 100%;
+  }
+
+  .step-content h3 {
+    font-size: 26px;
+  }
+
+  .journey-footer {
+    margin-top: 65px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-star {
+    animation: none;
+  }
+
+  .step-symbol {
+    transition: none;
+  }
+}
